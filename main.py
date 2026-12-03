@@ -52,7 +52,6 @@ navegacao = st.navigation({
     "Menu Principal": [pg_home],
     "Experiências": [pg_quiz, pg_mostra],
 })
-st.sidebar.divider()
 st.sidebar.link_button(
     "🌐 Acessar Mídia Cluster",
     "https://midiacluster.com.br",
