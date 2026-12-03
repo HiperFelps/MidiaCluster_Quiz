@@ -207,17 +207,3 @@ else:
             type="primary",
             use_container_width=True
         )
-
-
-footer = """
-    <style>
-    footer {visibility: hidden;}
-    
-    footer:{
-        text-decoration: none; color: #006837; font-size: 14px; bottom: 0; position: fixed;
-    }
-    </style>
-    <a href='https://midiacluster.com.br' style="color: #232426; font-size: 14px; bottom: 0; display: block;">MidiaCluster</a>
-    <a href='https://github.com/HiperFelps/MidiaCluster_Quiz.git' style="color: #232426; font-size: 14px; bottom: 0; display: block;">Meu GitHub</a>
-    """
-st.markdown(footer, unsafe_allow_html=True)
