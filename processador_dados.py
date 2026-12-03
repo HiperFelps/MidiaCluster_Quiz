@@ -1,2 +1,5 @@
 import pandas as pd
-import 
+from main import perguntas, respostas_usuario
+
+
+
