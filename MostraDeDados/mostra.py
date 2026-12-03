@@ -273,7 +273,7 @@ if not df_mapa.empty:
         color="Valor (%)",
         hover_name="Bairro",
         hover_data={"lat": False, "lon": False, "Valor (%)": True, "Entrevistados": True},
-        color_continuous_scale="RdYlGn",
+        color_continuous_scale=["#10B981", "#F59E0B", "#EF4444"],
         range_color=[0, 100],
         size_max=40,
         zoom=12.5,
