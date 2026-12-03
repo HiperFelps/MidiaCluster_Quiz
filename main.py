@@ -181,6 +181,32 @@ else:
         st.json(respostas)
 
     st.button("Refazer Quiz", on_click=restart_quiz)
+    #=======================================
+    # Geração do Card para Instagram Stories
+    #=======================================
+    from gerar_card import gerar_card_stories
+
+    card_buffer = gerar_card_stories(respostas, stats)
+
+    st.divider()
+    st.subheader("Compartilhe nos seus Stories!")
+
+    col_img, col_acao = st.columns([1, 2])
+
+    with col_img:
+        # Mostra a prévia em tamanho proporcional para não ocupar a tela toda
+        st.image(card_buffer, caption="Prévia do seu card (9:16)", width=280)
+
+    with col_acao:
+        st.write("Baixe a imagem pronta no formato do Instagram Stories e marque o **@midiacluster**!")
+        st.download_button(
+            label="Baixar Card para Stories (PNG)",
+            data=card_buffer,
+            file_name=f"meu_perfil_midiacluster_{respostas['bairro'].lower().replace(' ', '_')}.png",
+            mime="image/png",
+            type="primary",
+            use_container_width=True
+        )
 
 
 footer = """

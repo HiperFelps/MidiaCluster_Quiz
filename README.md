@@ -5,6 +5,7 @@ Esse repositório guarda um mini quiz que indica a qual parte da população sã
 
 - Pandas: Processamento dos dados do arquivo `.csv`;
 - Streamlit: Apresentação do quiz.
+- Pillow: Geração do Card para postagens
 
 ## Uso de IA:
 
