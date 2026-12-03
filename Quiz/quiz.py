@@ -39,6 +39,18 @@ def carregar_dados():
     }
     df["radio_quiz"] = df["radio_051"].map(mapa_radio)
 
+    mapa_jornal = {
+        "7 dias por semana/todos os dias": "Todos os dias",
+        "6 dias por semana": "Alguns dias da semana",
+        "5 dias por semana": "Alguns dias da semana",
+        "4 dias por semana": "Alguns dias da semana",
+        "3 dias por semana": "Alguns dias da semana",
+        "2 dias por semana": "Alguns dias da semana",
+        "1 dia por semana ou menos": "Raramente",
+        "Nunca/não lê jornal": "Nunca"
+    }
+    df["jornal_quiz"] = df["jornal_076"].map(mapa_jornal)
+
     # Normaliza o nome do bairro (extrai o nome principal antes dos parênteses)
     def limpar_bairro(texto):
         if pd.isna(texto):
@@ -66,6 +78,9 @@ perguntas = [
     {"id": "frequencia_radio",
      "pergunta": "Com que frequência você ouve rádio (AM/FM ou online)?",
      "opcoes": ["Todos os dias", "Alguns dias da semana", "Raramente", "Nunca"]},
+    {"id": "frequencia_jornal",
+     "pergunta": "Com que frequência você lê jornal?",
+     "opcoes": ["Todos os dias", "Alguns dias da semana", "Raramente", "Nunca"]},
     {"id": "rede_social",
      "pergunta": "Qual rede social você mais utiliza para se informar sobre São Borja?",
      "opcoes": ["Facebook", "Instagram", "Twitter", "TikTok", "Youtube", "Outros"]},
@@ -74,11 +89,7 @@ perguntas = [
      "opcoes": ["Manhã", "Tarde", "Noite", "Madrugada"]},
     {"id": "compra_decisao",
      "pergunta": "Quando decide comprar algo em São Borja, o que mais influencia sua decisão?",
-     "opcoes": ["Promoções/Preço visto nas redes sociais", "Recomendações de amigos/familiares", "Propaganda Rádio/TV", "Passar na frente da loja", "Outros"]},
-    {"id": "compras",
-     "pergunta": "Onde você faz maior parte das suas compras em São Borja? (Exceto mercados e farmácias)",
-     "opcoes": ["Lojas físicas", "Lojas online", "Redes sociais", "Outros"]}
-]
+     "opcoes": ["Promoções/Preço visto nas redes sociais", "Recomendações de amigos/familiares", "Propaganda Rádio/TV", "Passar na frente da loja", "Outros"]}]
 
 # 2. Função de Análise Estatística com Pandas
 def calcular_estatisticas(df, respostas):
@@ -98,14 +109,26 @@ def calcular_estatisticas(df, respostas):
     resultados["pct_radio_geral"] = round((qtd_radio / total_geral) * 100, 1)
 
     # D) Cruzamento: Hábito de Rádio DENTRO da mesma faixa etária do usuário
-    df_mesma_idade = df[df["faixa_etaria_quiz"] == respostas["faixa_etaria"]]
-    if len(df_mesma_idade) > 0:
-        qtd_radio_idade = (df_mesma_idade["radio_quiz"] == respostas["frequencia_radio"]).sum()
-        resultados["pct_radio_idade"] = round((qtd_radio_idade / len(df_mesma_idade)) * 100, 1)
+    df_mesma_idade_radio = df[df["faixa_etaria_quiz"] == respostas["faixa_etaria"]]
+    if len(df_mesma_idade_radio) > 0:
+        qtd_radio_idade = (df_mesma_idade_radio["radio_quiz"] == respostas["frequencia_radio"]).sum()
+        resultados["pct_radio_idade"] = round((qtd_radio_idade / len(df_mesma_idade_radio)) * 100, 1)
     else:
         resultados["pct_radio_idade"] = 0.0
 
-    # E) Exemplo de coluna binária (0/1) — Acesso diário à internet (digital_265)
+    # E) Percentual geral do hábito de Jornal
+    qtd_jornal = (df["jornal_quiz"] == respostas["frequencia_jornal"]).sum()
+    resultados["pct_jornal_geral"] = round((qtd_jornal / total_geral) * 100, 1)
+
+    # F) Cruzamento: Hábito de Jornal DENTRO da mesma faixa etária do usuário
+    df_mesma_idade_jornal = df[df["faixa_etaria_quiz"] == respostas["faixa_etaria"]]
+    if len(df_mesma_idade_jornal) > 0:
+        qtd_jornal_idade = (df_mesma_idade_jornal["jornal_quiz"] == respostas["frequencia_jornal"]).sum()
+        resultados["pct_jornal_idade"] = round((qtd_jornal_idade / len(df_mesma_idade_jornal)) * 100, 1)
+    else:
+        resultados["pct_jornal_idade"] = 0.0
+
+    # G) Exemplo de coluna binária (0/1) — Acesso diário à internet (digital_265)
     qtd_internet_diaria = (df["digital_265"] == "Diariamente").sum()
     resultados["pct_internet_diaria"] = round((qtd_internet_diaria / total_geral) * 100, 1)
 
@@ -150,7 +173,7 @@ else:
     stats = calcular_estatisticas(df, respostas)
 
     # Cards com os percentuais calculados
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
     col1.metric(
         label=f"Moradores no bairro {respostas['bairro']}",
         value=f"{stats['pct_bairro']}%",
@@ -167,6 +190,11 @@ else:
         delta=f"{stats['pct_radio_idade']}% na sua idade",
         help="Comparação entre toda a cidade e apenas pessoas da sua faixa etária."
     )
+    col4.metric(
+        label=f"Lêem jornal: '{respostas['frequencia_jornal']}'",
+        value=f"{stats['pct_jornal_geral']}%",
+        delta=f"{stats['pct_jornal_idade']}% na sua idade",
+        help="Comparação entre toda a cidade e apenas pessoas da sua faixa etária.")
 
     st.divider()
     st.subheader("O que os dados do Mídia Cluster dizem sobre você:")
@@ -174,6 +202,7 @@ else:
     * **No seu bairro ({respostas['bairro']}):** você faz parte dos **{stats['pct_bairro']}%** dos entrevistados são-borjenses que residem nessa região.
     * **Na sua geração ({respostas['faixa_etaria']}):** **{stats['pct_idade']}%** da amostra está na mesma faixa etária que você.
     * **Relação com o Rádio:** na cidade como um todo, **{stats['pct_radio_geral']}%** responderam *"{respostas['frequencia_radio']}"*. Quando olhamos **apenas para a sua faixa etária**, esse número muda para **{stats['pct_radio_idade']}%**!
+    * **Relação com o Jornal:** na cidade como um todo, **{stats['pct_jornal_geral']}%** responderam *"{respostas['frequencia_jornal']}"*. Quando olhamos **apenas para a sua faixa etária**, esse número muda para **{stats['pct_jornal_idade']}%**!
     * **Curiosidade digital:** segundo o levantamento, **{stats['pct_internet_diaria']}%** da população acessa a internet todos os dias.
     """)
 
