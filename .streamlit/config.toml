@@ -3,7 +3,7 @@
 primaryColor = "#71a8d6"
 
 # Background color for the main content area
-backgroundColor = "#d6dbd1"
+backgroundColor = "#f9fafb"
 
 # Background color for sidebar and interactive widgets
 secondaryBackgroundColor = "#232426"
@@ -11,5 +11,14 @@ secondaryBackgroundColor = "#232426"
 # Color used for almost all text
 textColor = "#2b3959"
 
-# Font family ("sans serif", "serif", or "monospace")
-font = "sans serif"
+# Body text & multiple-choice options
+font = "Nunito:https://googleapis.com, sans-serif"
+
+# Titles & section headers
+headingFont = "Fredoka:https://googleapis.com, sans-serif"
+
+# Optional: Use code blocks (`st.code` or backticks) for retro timers/scoreboards
+codeFont = "'Press Start 2P':https://googleapis.com, monospace"
+
+# Optional: Make quiz text slightly larger for readability
+baseFontSize = 18
