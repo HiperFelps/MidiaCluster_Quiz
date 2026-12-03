@@ -2,7 +2,7 @@ import streamlit as st
 
 # A configuração da página fica APENAS aqui no app.py
 st.set_page_config(
-    page_title="Mídia Cluster — São Borja",
+    page_title="Mídia Cluster Showcase — São Borja",
     page_icon="📊",
     layout="wide",
 )
@@ -11,7 +11,7 @@ def pagina_inicial():
     st.title("📊 Mídia Cluster — Showcase de Consumo de Mídia")
     st.markdown(
         "Bem-vindo ao painel interativo baseado nos microdados da pesquisa **Consumo de Mídia 2026** "
-        "em **São Borja (RS)**."
+        "em **São Borja (RS)**. Esse site não tem relação direta com MidiaCluster, mas é um projeto demonstrativo que utiliza os dados da pesquisa para criar experiências interativas de visualização e análise."
     )
 
     st.divider()
