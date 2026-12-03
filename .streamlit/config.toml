@@ -1,0 +1,15 @@
+[theme]
+# Primary accent color for buttons and progress bars
+primaryColor = "#71a8d6"
+
+# Background color for the main content area
+backgroundColor = "#d6dbd1"
+
+# Background color for sidebar and interactive widgets
+secondaryBackgroundColor = "#232426"
+
+# Color used for almost all text
+textColor = "#2b3959"
+
+# Font family ("sans serif", "serif", or "monospace")
+font = "sans serif"
