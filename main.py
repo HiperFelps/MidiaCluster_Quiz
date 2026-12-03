@@ -3,7 +3,7 @@ import pandas as pd
 
 st.set_page_config(page_title="MidiaCluster Quiz", page_icon=":bar_chart:", layout="wide")
 st.title("MidiaCluster Quiz")
-
+st.markdown(":small[Este quiz é baseado em dados do Mídia Cluster, uma pesquisa de consumo de mídia realizada em São Borja. Ele não está relacionado diretamente à plataforma MidiaCluster]")
 # 1. Carregamento e cache dos microdados (evita reler o CSV a cada clique)
 @st.cache_data
 def carregar_dados():
@@ -181,3 +181,17 @@ else:
         st.json(respostas)
 
     st.button("Refazer Quiz", on_click=restart_quiz)
+
+
+footer = """
+    <style>
+    footer {visibility: hidden;}
+    
+    footer:{
+        text-decoration: none; color: #006837; font-size: 14px; bottom: 0; position: fixed;
+    }
+    </style>
+    <a href='https://midiacluster.com.br' style="color: #232426; font-size: 14px; bottom: 0; display: block;">MidiaCluster</a>
+    <a href='https://github.com/HiperFelps/MidiaCluster_Quiz.git' style="color: #232426; font-size: 14px; bottom: 0; display: block;">Meu GitHub</a>
+    """
+st.markdown(footer, unsafe_allow_html=True)
