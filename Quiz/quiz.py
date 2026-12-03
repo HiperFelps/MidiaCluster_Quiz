@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
+from Quiz.gerar_card import gerar_card_stories
 
-st.set_page_config(page_title="MidiaCluster Quiz", page_icon=":bar_chart:", layout="wide")
 st.title("MidiaCluster Quiz")
 st.markdown(
     ":small[Este quiz é baseado em dados do Mídia Cluster, uma pesquisa de consumo de mídia "
@@ -296,8 +296,6 @@ else:
     # Geração do Card para Instagram Stories
     # =======================================
     try:
-        from gerar_card import gerar_card_stories
-
         card_buffer = gerar_card_stories(respostas, stats)
 
         st.divider()

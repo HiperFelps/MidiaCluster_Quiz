@@ -14,6 +14,7 @@ Uma apresentação de gráficos e mapas que podem ser montados a partir dos dado
 - Pandas: Processamento dos dados do arquivo `.csv`;
 - Streamlit: Apresentação do quiz.
 - Pillow: Geração do Card para postagens
+- Plotly: Plotar os gráficos e o mapa interativo
 
 ## Uso de IA:
 

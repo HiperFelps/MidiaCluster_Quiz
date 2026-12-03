@@ -6,7 +6,7 @@ primaryColor = "#71a8d6"
 backgroundColor = "#f9fafb"
 
 # Background color for sidebar and interactive widgets
-secondaryBackgroundColor = "#232426"
+secondaryBackgroundColor = "#e8eef5"
 
 # Color used for almost all text
 textColor = "#2b3959"
